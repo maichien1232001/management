@@ -111,7 +111,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, activeKey, onC
             </Title>
           </Space>
         </div>
-        
+
         <Menu
           theme="dark"
           mode="inline"
@@ -125,17 +125,20 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, activeKey, onC
       {/* Phần Layout Phải */}
       <Layout style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
         {/* Header trên */}
-        <Header style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          borderBottom: '1px solid #e2e8f0',
-          boxShadow: '0 1px 4px 0 rgba(0,0,0,0.02)',
-          background: '#fff',
-          height: 72,
-          padding: '0 24px',
-        }}>
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <Header 
+          className="app-header"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderBottom: '1px solid #e2e8f0',
+            boxShadow: '0 1px 4px 0 rgba(0,0,0,0.02)',
+            background: '#fff',
+            height: 72,
+            padding: '0 24px',
+          }}
+        >
+          <div className="hide-on-mobile" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <Text type="secondary" style={{ fontSize: '12px', lineHeight: '1.2', display: 'block' }}>Hệ thống quản trị đào tạo</Text>
             <div style={{ fontWeight: 600, fontSize: '14px', color: '#334155', marginTop: '4px', lineHeight: '1.2' }}>
               {time}
@@ -151,16 +154,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, activeKey, onC
               cancelText="Hủy"
               okButtonProps={{ danger: true }}
             >
-              <Button 
-                type="dashed" 
-                danger 
-                icon={<ReloadOutlined />} 
+              <Button
+                type="dashed"
+                danger
+                icon={<ReloadOutlined />}
+                className="header-reset-btn"
                 style={{ borderRadius: 6 }}
               >
-                Reset Dữ liệu Mẫu
+                <span className="hide-on-mobile">Reset Dữ liệu Mẫu</span>
               </Button>
             </Popconfirm>
-            <div style={{
+            <div className="header-user-badge" style={{
               display: 'flex',
               alignItems: 'center',
               gap: '8px',

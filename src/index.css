@@ -88,3 +88,17 @@ html, body, #root {
   background-color: #f59e0b;
   box-shadow: 0 0 8px #f59e0b;
 }
+
+/* Responsive Header Utilities */
+@media (max-width: 576px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+  .app-header {
+    padding: 0 12px !important;
+  }
+  .header-user-badge {
+    padding: 6px 8px !important;
+    gap: 0 !important;
+  }
+}
